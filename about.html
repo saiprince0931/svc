@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us – SVC Associates | Hanamkonda</title>
+<meta name="description" content="Learn about SVC Associates — our story, mission, vision, and the expert team behind Hanamkonda's most trusted business consultancy.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* ── ABOUT PAGE ── */
+.page-hero {
+  background: linear-gradient(140deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+  padding: 140px 6% 80px;
+  position: relative; overflow: hidden;
+}
+.page-hero::before {
+  content:''; position:absolute; inset:0;
+  background-image: linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);
+  background-size:56px 56px; pointer-events:none;
+}
+.page-hero-orb {
+  position:absolute; border-radius:50%; pointer-events:none; filter:blur(70px);
+  width:500px; height:500px; background:rgba(240,180,41,0.09);
+  top:-120px; right:-100px;
+}
+.page-hero-content { position:relative; z-index:2; max-width:620px; }
+.page-hero h1 { font-size:clamp(38px,5vw,68px); color:#fff; line-height:1.1; margin-bottom:14px; }
+.page-hero h1 span { color:var(--gold); }
+.page-hero p { font-size:16px; color:#99aacc; line-height:1.7; }
+
+/* STORY SECTION */
+.story-section { background:#fff; }
+.story-inner {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:70px; align-items:center;
+}
+.story-stats-box {
+  background:linear-gradient(140deg,var(--navy-deep),var(--navy-mid));
+  border-radius:20px; padding:50px 40px;
+  position:relative; overflow:hidden;
+}
+.story-stats-box::before {
+  content:''; position:absolute;
+  width:300px; height:300px; border-radius:50%;
+  background:rgba(240,180,41,0.08);
+  top:-80px; right:-80px;
+  filter:blur(40px); pointer-events:none;
+}
+.story-stats-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:24px;
+  position:relative; z-index:2;
+}
+.story-stat {
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:14px; padding:24px; text-align:center;
+}
+.stat-num {
+  font-family:'Cormorant Garamond',serif;
+  font-size:38px; font-weight:700; color:var(--gold); line-height:1;
+}
+.stat-lbl { font-size:12px; color:#8899cc; margin-top:6px; letter-spacing:0.5px; }
+
+.story-content .section-title { margin-bottom:16px; }
+.story-content p { font-size:15px; color:var(--muted); line-height:1.8; margin-bottom:16px; }
+.story-content p:last-child { margin-bottom:0; }
+
+/* MISSION VISION */
+.mv-section { background:var(--off-white); }
+.mv-grid { display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+.mv-card {
+  background:#fff; border:1px solid var(--border);
+  border-radius:var(--radius); padding:40px 36px;
+  position:relative; overflow:hidden; transition:all 0.3s;
+}
+.mv-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+.mv-accent {
+  position:absolute; top:0; left:0;
+  width:100%; height:4px;
+  background:linear-gradient(90deg,var(--navy),var(--gold));
+}
+.mv-icon {
+  width:64px; height:64px; border-radius:16px;
+  background:linear-gradient(135deg,var(--navy),var(--navy-mid));
+  display:flex; align-items:center; justify-content:center;
+  font-size:28px; color:var(--gold); margin-bottom:22px;
+}
+.mv-card h3 { font-size:26px; color:var(--navy-deep); margin-bottom:14px; }
+.mv-card p { font-size:15px; color:var(--muted); line-height:1.75; }
+
+/* VALUES */
+.values-section { background:#fff; }
+.values-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:22px; }
+.value-card {
+  border:1px solid var(--border); border-radius:var(--radius); padding:28px 24px;
+  transition:all 0.3s; text-align:center;
+}
+.value-card:hover { border-color:var(--gold); transform:translateY(-4px); box-shadow:var(--shadow); }
+.value-num {
+  font-family:'Cormorant Garamond',serif;
+  font-size:40px; color:rgba(11,29,81,0.08); font-weight:700;
+  line-height:1; margin-bottom:10px;
+}
+.value-icon { font-size:28px; margin-bottom:14px; }
+.value-card h3 { font-size:17px; color:var(--navy-deep); font-family:'Outfit',sans-serif; font-weight:700; margin-bottom:8px; }
+.value-card p { font-size:13px; color:var(--muted); line-height:1.6; }
+
+/* TIMELINE */
+.timeline-section { background:var(--off-white); }
+.timeline { max-width:760px; margin:0 auto; position:relative; }
+.timeline::before {
+  content:''; position:absolute; left:20px; top:0; bottom:0;
+  width:2px; background:linear-gradient(to bottom,var(--navy),var(--gold));
+}
+.timeline-item {
+  display:flex; gap:36px; margin-bottom:40px; position:relative;
+}
+.timeline-item:last-child { margin-bottom:0; }
+.timeline-dot {
+  width:42px; height:42px; flex-shrink:0;
+  border-radius:50%; border:3px solid var(--gold);
+  background:var(--navy); display:flex; align-items:center;
+  justify-content:center; color:var(--gold); font-size:14px;
+  position:relative; z-index:1;
+}
+.timeline-body { background:#fff; border:1px solid var(--border); border-radius:12px; padding:22px 26px; flex:1; transition:all 0.3s; }
+.timeline-body:hover { box-shadow:var(--shadow); border-color:var(--gold); }
+.timeline-year { font-size:12px; font-weight:700; color:var(--gold-dim); letter-spacing:1px; text-transform:uppercase; margin-bottom:6px; }
+.timeline-body h3 { font-size:17px; color:var(--navy-deep); font-family:'Outfit',sans-serif; font-weight:700; margin-bottom:8px; }
+.timeline-body p { font-size:14px; color:var(--muted); line-height:1.6; }
+
+/* TEAM TEASER */
+.team-section { background:#fff; }
+.team-note {
+  max-width:660px; margin:0 auto;
+  text-align:center; padding:50px;
+  background:linear-gradient(135deg,var(--navy-deep),var(--navy-mid));
+  border-radius:20px; position:relative; overflow:hidden;
+}
+.team-note::before {
+  content:''; position:absolute; width:300px; height:300px; border-radius:50%;
+  background:rgba(240,180,41,0.08); top:-80px; right:-80px; filter:blur(40px); pointer-events:none;
+}
+.team-note i { font-size:52px; color:var(--gold); margin-bottom:20px; display:block; position:relative; z-index:2; }
+.team-note h3 { font-size:28px; color:#fff; margin-bottom:12px; position:relative; z-index:2; }
+.team-note p { font-size:15px; color:#8899cc; line-height:1.7; margin-bottom:24px; position:relative; z-index:2; }
+
+@media(max-width:900px){
+  .story-inner { grid-template-columns:1fr; }
+  .mv-grid { grid-template-columns:1fr; }
+  .timeline::before { left:20px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo"><div class="logo-badge">S</div><div class="logo-text"><span class="name">SVC Associates</span><span class="tag">Business Consultancy</span></div></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta-btn">Free Consultation</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html" onclick="toggleMenu()">Home</a>
+  <a href="services.html" onclick="toggleMenu()">Services</a>
+  <a href="about.html" onclick="toggleMenu()">About Us</a>
+  <a href="contact.html" onclick="toggleMenu()">Contact</a>
+  <a href="contact.html" class="mob-cta" onclick="toggleMenu()">Get Free Consultation</a>
+</div>
+
+<div class="page-content">
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-orb"></div>
+  <div class="page-hero-content">
+    <div class="tag">Our Story</div>
+    <h1>About <span>SVC Associates</span></h1>
+    <p>We are Hanamkonda's most trusted one-stop business consultancy — helping hundreds of businesses and individuals navigate tax, legal, and compliance with confidence.</p>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="story-section">
+  <div class="story-inner">
+    <div class="story-stats-box">
+      <div class="story-stats-grid">
+        <div class="story-stat">
+          <div class="stat-num">500+</div>
+          <div class="stat-lbl">Happy Clients</div>
+        </div>
+        <div class="story-stat">
+          <div class="stat-num">10+</div>
+          <div class="stat-lbl">Years in Business</div>
+        </div>
+        <div class="story-stat">
+          <div class="stat-num">19+</div>
+          <div class="stat-lbl">Services Offered</div>
+        </div>
+        <div class="story-stat">
+          <div class="stat-num">5★</div>
+          <div class="stat-lbl">Client Rating</div>
+        </div>
+      </div>
+    </div>
+    <div class="story-content">
+      <div class="tag">Who We Are</div>
+      <h2 class="section-title">Built on <span>Trust & Expertise</span></h2>
+      <p>SVC Associates was founded with a simple but powerful idea — every business, big or small, deserves access to reliable, professional, and affordable compliance and consultancy services without the complexity.</p>
+      <p>Based in Hanamkonda, Telangana, we have grown from a small tax consultancy to a comprehensive business services firm offering 19+ services spanning tax filing, company registration, government licences, accounting, and insurance.</p>
+      <p>Our team of experienced professionals including Chartered Accountants and compliance experts work with dedication to ensure every client gets accurate, timely, and personalised service — every single time.</p>
+      <div style="margin-top:28px">
+        <a href="contact.html" class="btn btn-gold"><i class="fas fa-handshake"></i> Work With Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION & VISION -->
+<section class="mv-section">
+  <div class="sec-header center">
+    <div class="tag">Our Direction</div>
+    <h2 class="section-title">Mission & <span>Vision</span></h2>
+  </div>
+  <div class="mv-grid">
+    <div class="mv-card reveal">
+      <div class="mv-accent"></div>
+      <div class="mv-icon"><i class="fas fa-bullseye"></i></div>
+      <h3>Our Mission</h3>
+      <p>To help businesses and individuals stay legally compliant and financially sound through expert, personalised, and affordable professional services — delivered with integrity and care.</p>
+      <p style="margin-top:14px">We aim to simplify every compliance challenge so our clients can focus entirely on what they do best: building their businesses.</p>
+    </div>
+    <div class="mv-card reveal">
+      <div class="mv-accent"></div>
+      <div class="mv-icon"><i class="fas fa-eye"></i></div>
+      <h3>Our Vision</h3>
+      <p>To be the most trusted, comprehensive, and preferred one-stop business solution provider in Telangana — known for excellence, speed, and client satisfaction.</p>
+      <p style="margin-top:14px">We envision a future where every business entity in our region has seamless access to professional guidance and grows without compliance worries.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values-section">
+  <div class="sec-header center">
+    <div class="tag">What We Stand For</div>
+    <h2 class="section-title">Our Core <span>Values</span></h2>
+    <p class="section-desc">These values guide every interaction, every filing, and every client relationship we build.</p>
+  </div>
+  <div class="values-grid">
+    <div class="value-card reveal">
+      <div class="value-num">01</div>
+      <div class="value-icon">🤝</div>
+      <h3>Integrity</h3>
+      <p>We operate with complete transparency and honesty. No hidden charges, no shortcuts — ever.</p>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-num">02</div>
+      <div class="value-icon">⚡</div>
+      <h3>Speed</h3>
+      <p>We respect your time. Every task is handled swiftly without sacrificing accuracy or quality.</p>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-num">03</div>
+      <div class="value-icon">🎯</div>
+      <h3>Accuracy</h3>
+      <p>Zero-error filings and registrations — our attention to detail ensures you never face penalties.</p>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-num">04</div>
+      <div class="value-icon">💛</div>
+      <h3>Client First</h3>
+      <p>Your success is our success. Every decision we make is centred around what is best for you.</p>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-num">05</div>
+      <div class="value-icon">📚</div>
+      <h3>Expertise</h3>
+      <p>Our team continuously updates their knowledge to provide advice that is current, correct, and compliant.</p>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-num">06</div>
+      <div class="value-icon">🌱</div>
+      <h3>Growth Mindset</h3>
+      <p>We grow alongside our clients, constantly expanding services to meet evolving business needs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section">
+  <div class="sec-header center">
+    <div class="tag">Our Journey</div>
+    <h2 class="section-title">Milestones & <span>Growth</span></h2>
+    <p class="section-desc">A decade of growth, trust, and expanding services for the Hanamkonda business community.</p>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"><i class="fas fa-flag"></i></div>
+      <div class="timeline-body">
+        <div class="timeline-year">Founded</div>
+        <h3>SVC Associates Established</h3>
+        <p>Started as a small tax consultancy firm in Hanamkonda with a focus on Income Tax and GST services for local businesses.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"><i class="fas fa-chart-line"></i></div>
+      <div class="timeline-body">
+        <div class="timeline-year">Expansion</div>
+        <h3>Services Portfolio Expanded</h3>
+        <p>Added Company Registration, Firm Registration, ESI & PF services — becoming a comprehensive compliance partner for businesses.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"><i class="fas fa-users"></i></div>
+      <div class="timeline-body">
+        <div class="timeline-year">Growth</div>
+        <h3>500+ Clients Milestone</h3>
+        <p>Crossed the 500+ satisfied clients milestone across Hanamkonda, Warangal, and surrounding districts — a testament to our reliability.</p>
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"><i class="fas fa-star"></i></div>
+      <div class="timeline-body">
+        <div class="timeline-year">Today</div>
+        <h3>19+ Services, One Roof</h3>
+        <p>Now offering 19+ services including Insurance, Digital Signatures, CMA Reports, Trade License, and FSSAI — a true one-stop solution.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM NOTE -->
+<section class="team-section">
+  <div class="team-note reveal">
+    <i class="fas fa-user-tie"></i>
+    <h3>Expert Team Behind Every Service</h3>
+    <p>Our team of Chartered Accountants, legal professionals, and compliance specialists work together to deliver accurate, timely, and personalised service to every client.</p>
+    <a href="contact.html" class="btn btn-gold"><i class="fas fa-phone"></i> Meet Us In Person</a>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <div class="cta-band-text">
+    <h2>Ready to Partner with SVC Associates?</h2>
+    <p>Let us handle your compliance so you can focus on growing your business.</p>
+  </div>
+  <div class="cta-band-btns">
+    <a href="contact.html" class="btn btn-gold"><i class="fas fa-envelope"></i> Get in Touch</a>
+    <a href="services.html" class="btn btn-outline-white"><i class="fas fa-briefcase"></i> View Services</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-about">
+      <a href="index.html" class="logo"><div class="logo-badge">S</div><div class="logo-text"><span class="name">SVC Associates</span><span class="tag">Business Consultancy</span></div></a>
+      <p>A one-stop solution for all business entities. Trusted financial, legal, and compliance services in Hanamkonda, Telangana.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/919640333639"><i class="fab fa-whatsapp"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Navigation</h4><ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Top Services</h4><ul><li><a href="services.html">Income Tax Returns</a></li><li><a href="services.html">GST Registration</a></li><li><a href="services.html">Company Registration</a></li><li><a href="services.html">Insurance</a></li></ul></div>
+    <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:9640333639"><i class="fas fa-phone" style="margin-right:6px"></i>9640333639</a></li><li><a href="tel:9603274142"><i class="fas fa-phone" style="margin-right:6px"></i>9603274142</a></li><li><a href="https://wa.me/919640333639" style="color:#25d366"><i class="fab fa-whatsapp" style="margin-right:6px"></i>WhatsApp</a></li><li><a href="contact.html" style="font-size:13px;line-height:1.6"><i class="fas fa-map-marker-alt" style="margin-right:6px"></i>H.No.35-3-1074, Gopalpur, Hanamkonda</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 <span>SVC Associates</span>. All Rights Reserved.</div>
+    <div>Hanamkonda, Telangana, India</div>
+  </div>
+</footer>
+
+</div>
+
+<a href="https://wa.me/919640333639" class="fab-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<a href="tel:9640333639" class="fab-call"><i class="fas fa-phone"></i></a>
+<a href="#" class="back-top" id="backTop"><i class="fas fa-chevron-up"></i></a>
+
+<script src="main.js"></script>
+</body>
+</html>
